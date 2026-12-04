@@ -1,4 +1,4 @@
-# Store page texts for Hysteresis 1.0.0
+# Store page texts for Sensor Hysteresis 1.0.0
 
 Copy-paste material for mod.io and the Steam Workshop. Images are in this folder and in `docs/images`.
 
@@ -14,7 +14,7 @@ Copy-paste material for mod.io and the Steam Workshop. Images are in this folder
 
 ## Name
 
-Hysteresis (read from `manifest.json`; the Steam upload panel cannot change it)
+Sensor Hysteresis (read from `manifest.json`; the Steam upload panel cannot change it)
 
 ## Summary (EN, 168 characters, for mod.io's 200-character summary)
 
@@ -27,13 +27,13 @@ Fügt allen Automatisierungssensoren getrennte Ein- und Ausschaltschwellen hinzu
 ## Tags
 
 - **Steam Workshop:** Mod · Update 1.1 · Quality of life · Buildings
-- **mod.io:** pick the closest matches on the edit page (the tag list is only visible when signed in): Quality of life / Automation / game version 1.1.
+- **mod.io:** Addon type: Mod · Compatibility: Update 1.1 · Type: QoL · Official or unofficial: Official pipeline
 
 Only Update 1.1 is tested (game 1.1.2.9). The manifest allows 1.0 and later; add the Update 1.0 tag only after testing on 1.0.
 
 ## Long description (EN, Markdown, for mod.io)
 
-A vanilla sensor has one threshold, so a pump wired to a Depth Sensor flickers on and off every time the water crosses that line. **Hysteresis** gives each sensor a second threshold: the output switches on at one value and only switches off again at another. Between the two it keeps its last state.
+A vanilla sensor has one threshold, so a pump wired to a Depth Sensor flickers on and off every time the water crosses that line. **Sensor Hysteresis** gives each sensor a second threshold: the output switches on at one value and only switches off again at another. Between the two it keeps its last state.
 
 **Works with every threshold sensor:** Depth Sensor, Contamination Sensor, Flow Sensor, Power Meter, Resource Counter, Population Counter and Science Counter.
 
@@ -55,7 +55,7 @@ Can be added to existing saves. Source code and issues: https://github.com/maxim
 ## Long description (EN, Steam BBCode)
 
 ```
-A vanilla sensor has one threshold, so a pump wired to a Depth Sensor flickers on and off every time the water crosses that line. [b]Hysteresis[/b] gives each sensor a second threshold: the output switches on at one value and only switches off again at another. Between the two it keeps its last state.
+A vanilla sensor has one threshold, so a pump wired to a Depth Sensor flickers on and off every time the water crosses that line. [b]Sensor Hysteresis[/b] gives each sensor a second threshold: the output switches on at one value and only switches off again at another. Between the two it keeps its last state.
 
 [b]Works with every threshold sensor:[/b] Depth Sensor, Contamination Sensor, Flow Sensor, Power Meter, Resource Counter, Population Counter and Science Counter.
 
@@ -81,7 +81,7 @@ Can be added to existing saves. Source code and issues: [url=https://github.com/
 Steam erlaubt eine eigene deutsche Beschreibung pro Sprache (auf der Workshop-Seite unter "Beschreibung bearbeiten" die Sprache wechseln). Auf mod.io einfach unter die englische Beschreibung setzen.
 
 ```
-Ein normaler Sensor hat nur einen Schwellwert. Eine Pumpe an einem Tiefensensor schaltet deshalb jedes Mal ein und aus, wenn das Wasser diese Linie kreuzt. [b]Hysteresis[/b] gibt jedem Sensor einen zweiten Schwellwert: Der Ausgang schaltet bei einem Wert ein und erst bei einem anderen wieder aus. Dazwischen behält er seinen letzten Zustand.
+Ein normaler Sensor hat nur einen Schwellwert. Eine Pumpe an einem Tiefensensor schaltet deshalb jedes Mal ein und aus, wenn das Wasser diese Linie kreuzt. [b]Sensor Hysteresis[/b] gibt jedem Sensor einen zweiten Schwellwert: Der Ausgang schaltet bei einem Wert ein und erst bei einem anderen wieder aus. Dazwischen behält er seinen letzten Zustand.
 
 [b]Funktioniert mit allen Sensoren mit Schwellwert:[/b] Tiefensensor, Kontaminierungssensor, Durchlaufsensor, Energiemesser, Ressourcenzähler, Bevölkerungszähler und Wissenschaftszähler.
 
@@ -111,7 +111,7 @@ Kann in bestehende Spielstände eingebaut werden. Quellcode und Fehlermeldungen:
 ### Steam Workshop (in game)
 
 1. Close Unity's batch build and start Timberborn through Steam.
-2. Main menu → **Mod Manager** → upload panel, select **Hysteresis**.
+2. Main menu → **Mod Manager** → upload panel, select **Sensor Hysteresis**.
 3. Check the thumbnail preview, paste the English BBCode description, set visibility (start with **Hidden** or **Friends only** to check the page, then switch to Public), and choose the tags.
 4. Accept the Workshop terms if asked, then **Upload**. This writes `workshop_data.json` into `~/Timberborn/Mods/HysteresisMod`; keep it (clean builds preserve it) so later uploads update the same item.
 5. On the Workshop page: add the gallery screenshots and the German description.
@@ -119,7 +119,7 @@ Kann in bestehende Spielstände eingebaut werden. Quellcode und Fehlermeldungen:
 ### mod.io (website)
 
 1. Sign in at https://mod.io/g/timberborn and choose **Add mod**.
-2. Name *Hysteresis*, logo `thumbnail-1280x720.jpg`, summary and description from above, tags.
+2. Name *Sensor Hysteresis*, logo `thumbnail-1280x720.jpg`, summary and description from above, tags.
 3. Upload `~/Timberborn/Mods/HysteresisMod.zip` as the file, version `1.0.0`, changelog from above.
 4. Add the screenshots, then publish.
 
