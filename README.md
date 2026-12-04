@@ -4,6 +4,8 @@ A Timberborn mod that adds **hysteresis** (separate switch-on and switch-off thr
 
 A vanilla sensor has one threshold, so a pump wired to a Depth Sensor flickers on and off every time the water crosses that line. With hysteresis, the output switches on at one level and only switches off again at a second level. Between the two it keeps its last state, so your pumps, floodgates and valves run in calm, full cycles.
 
+![Depth Sensor with hysteresis: green switch-on and red switch-off markers on the water, panel holding the output ON](docs/images/hero-depth-sensor.jpg)
+
 ## Features
 
 Hysteresis is available on every automation sensor that has a threshold:
@@ -30,6 +32,14 @@ Hysteresis is available on every automation sensor that has a threshold:
 - **Band markers on the water** for the Depth Sensor while it is selected: green at the switch-on level, red at the switch-off level.
 - Settings are **saved with your game** and **copied when you duplicate** a sensor.
 - English and German text.
+
+### Screenshots
+
+| Depth Sensor (holding) | Contamination Sensor |
+| --- | --- |
+| ![Depth Sensor panel holding inside the band](docs/images/panel-depth-sensor-holding.png) | ![Contamination Sensor panel with hysteresis sliders](docs/images/panel-contamination-sensor.png) |
+| **Power Meter** | **Resource Counter** |
+| ![Power Meter panel with hysteresis number fields](docs/images/panel-power-meter.png) | ![Resource Counter panel with hysteresis number fields](docs/images/panel-resource-counter.png) |
 
 ## Installation
 
