@@ -1,0 +1,12 @@
+ID,Text,Comment
+Hysteresis.Toggle,Hysteresis,Toggle on the Depth Sensor panel
+Hysteresis.SwitchOnAt,Switch on at: {0} m,
+Hysteresis.SwitchOffAt,Switch off at: {0} m,
+Hysteresis.Readout,Now: {0} m · {1},
+Hysteresis.OutputOn,Output ON,
+Hysteresis.OutputOff,Output OFF,
+Hysteresis.Holding,{0} (holding),Shown while the value is inside the band
+Hysteresis.HintRising,"Turns on at {0} m and above, off at {1} m and below",
+Hysteresis.HintFalling,"Turns on at {0} m and below, off at {1} m and above",
+Hysteresis.HintSingle,Single threshold (thresholds are equal),
+Hysteresis.StartState,Start/reset state ON,Held output after enabling or Reset while inside the band
