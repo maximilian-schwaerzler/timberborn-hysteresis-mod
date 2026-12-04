@@ -18,6 +18,7 @@ namespace HysteresisMod {
     private static readonly string ToggleTemplate = "Game/EntityPanel/LeverFragment";
     private static readonly string ToggleName = "SpringReturn";
     private static readonly string SliderTemplate = "Game/EntityPanel/WaterSensorFragment";
+    private static readonly string ResetTemplate = "Game/EntityPanel/ResettableEvaluatorFragment";
 
     private readonly VisualElementLoader _visualElementLoader;
     private readonly ILoc _loc;
@@ -33,6 +34,7 @@ namespace HysteresisMod {
     private Label _hint;
     private Label _offLabel;
     private PreciseSlider _offSlider;
+    private Toggle _startStateToggle;
     private static bool _hierarchyLogged;
 
     public HysteresisDepthSensorFragment(VisualElementLoader visualElementLoader,
@@ -62,7 +64,21 @@ namespace HysteresisMod {
       _bandRoot.Add(onRoot);
       _bandRoot.Add(offRoot);
 
-      LogHierarchyOnce(toggleRoot, onRoot);
+      var startStateRoot = _visualElementLoader.LoadVisualElement(ToggleTemplate);
+      _startStateToggle = startStateRoot.Q<Toggle>(ToggleName);
+      Isolate(startStateRoot, _startStateToggle);
+      _startStateToggle.text = _loc.T("Hysteresis.StartState");
+      _startStateToggle.RegisterValueChangedCallback(evt => _sensor?.SetStartState(evt.newValue));
+      _bandRoot.Add(startStateRoot);
+
+      var resetRoot = _visualElementLoader.LoadVisualElement(ResetTemplate);
+      var resetButton = resetRoot.Q<Button>("Reset");
+      resetButton.RegisterCallback<ClickEvent>(_ => _sensor?.ResetLatch());
+      resetRoot.Q<Button>("ResetAll")?.ToggleDisplayStyle(false);
+      resetRoot.ToggleDisplayStyle(true);
+      _bandRoot.Add(resetRoot);
+
+      LogHierarchyOnce(toggleRoot, onRoot, resetRoot);
       _root.ToggleDisplayStyle(false);
       return _root;
     }
@@ -92,6 +108,7 @@ namespace HysteresisMod {
       if (!enabled) {
         return;
       }
+      _startStateToggle.SetValueWithoutNotify(_sensor.StartState);
       var depthSensor = _sensor.DepthSensor;
       float min = depthSensor.MinThreshold;
       var max = depthSensor.MaxThreshold;

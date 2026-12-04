@@ -9,6 +9,7 @@ namespace HysteresisMod {
 
     protected override void Configure() {
       Bind<HysteresisDepthSensor>().AsTransient();
+      Bind<HysteresisDepthSensorMarker>().AsTransient();
       Bind<HysteresisDepthSensorFragment>().AsSingleton();
       MultiBind<TemplateModule>().ToProvider(ProvideTemplateModule).AsSingleton();
       MultiBind<EntityPanelModule>().ToProvider<EntityPanelModuleProvider>().AsSingleton();
@@ -17,6 +18,7 @@ namespace HysteresisMod {
     private static TemplateModule ProvideTemplateModule() {
       var builder = new TemplateModule.Builder();
       builder.AddDecorator<DepthSensor, HysteresisDepthSensor>();
+      builder.AddDecorator<DepthSensor, HysteresisDepthSensorMarker>();
       return builder.Build();
     }
 

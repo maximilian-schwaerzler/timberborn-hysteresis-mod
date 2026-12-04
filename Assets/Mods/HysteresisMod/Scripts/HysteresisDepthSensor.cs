@@ -25,6 +25,7 @@ namespace HysteresisMod {
     private static readonly PropertyKey<float> OnThresholdKey = new("OnThreshold");
     private static readonly PropertyKey<float> OffThresholdKey = new("OffThreshold");
     private static readonly PropertyKey<bool> LatchedStateKey = new("LatchedState");
+    private static readonly PropertyKey<bool> StartStateKey = new("StartState");
 
     /// <summary>Default width of the band when hysteresis is first switched on.</summary>
     public static readonly float DefaultBandWidth = 0.5f;
@@ -38,6 +39,12 @@ namespace HysteresisMod {
 
     /// <summary>The output state the band currently holds.</summary>
     public bool LatchedState { get; private set; }
+
+    /// <summary>
+    /// State the band takes when hysteresis is switched on or reset while the value is
+    /// inside the band. Outside the band the thresholds decide immediately.
+    /// </summary>
+    public bool StartState { get; private set; }
 
     public DepthSensor DepthSensor => _depthSensor;
 
@@ -85,10 +92,22 @@ namespace HysteresisMod {
       HysteresisEnabled = value;
       if (value) {
         InitializeDefaultThresholds();
-        LatchedState = false;
+        LatchedState = StartState;
         UpdateOutputState();
       } else {
         _depthSensor.UpdateOutputState();
+      }
+    }
+
+    public void SetStartState(bool value) {
+      StartState = value;
+    }
+
+    /// <summary>Forces the held output back to the start state (like Memory's Reset).</summary>
+    public void ResetLatch() {
+      LatchedState = StartState;
+      if (HysteresisEnabled) {
+        UpdateOutputState();
       }
     }
 
@@ -116,6 +135,7 @@ namespace HysteresisMod {
         saver.Set(OffThresholdKey, _rawOffThreshold.Value);
       }
       saver.Set(LatchedStateKey, LatchedState);
+      saver.Set(StartStateKey, StartState);
     }
 
     public void Load(IEntityLoader entityLoader) {
@@ -134,16 +154,20 @@ namespace HysteresisMod {
       if (loader.Has(LatchedStateKey)) {
         LatchedState = loader.Get(LatchedStateKey);
       }
+      if (loader.Has(StartStateKey)) {
+        StartState = loader.Get(StartStateKey);
+      }
     }
 
     public void DuplicateFrom(HysteresisDepthSensor source) {
       HysteresisEnabled = source.HysteresisEnabled;
+      StartState = source.StartState;
       if (source._rawOnThreshold.HasValue || source._rawOffThreshold.HasValue) {
         var floor = _depthSensor.GetCurrentFloor();
         _rawOnThreshold = floor + source.OnThresholdFromFloor;
         _rawOffThreshold = floor + source.OffThresholdFromFloor;
       }
-      LatchedState = false;
+      LatchedState = StartState;
       if (HysteresisEnabled) {
         UpdateOutputState();
       }
