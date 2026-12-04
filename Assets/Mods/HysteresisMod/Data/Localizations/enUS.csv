@@ -9,4 +9,5 @@ Hysteresis.Holding,{0} (holding),Shown while the value is inside the band
 Hysteresis.HintRising,"Turns on at {0} and above, off at {1} and below",
 Hysteresis.HintFalling,"Turns on at {0} and below, off at {1} and above",
 Hysteresis.HintSingle,Single threshold (thresholds are equal),
-Hysteresis.StartState,Start/reset state ON,Held output after enabling or Reset while inside the band
+Hysteresis.ResetToOn,Reset to ON,Forces the held output ON
+Hysteresis.ResetToOff,Reset to OFF,Forces the held output OFF

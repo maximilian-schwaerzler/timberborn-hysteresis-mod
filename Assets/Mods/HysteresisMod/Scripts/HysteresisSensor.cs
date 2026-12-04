@@ -25,7 +25,6 @@ namespace HysteresisMod {
 
     private static readonly PropertyKey<bool> EnabledKey = new("Enabled");
     private static readonly PropertyKey<bool> LatchedStateKey = new("LatchedState");
-    private static readonly PropertyKey<bool> StartStateKey = new("StartState");
 
     private Automator _automator;
     private float?[] _rawOnThresholds;
@@ -36,12 +35,6 @@ namespace HysteresisMod {
 
     /// <summary>The output state the band currently holds.</summary>
     public bool LatchedState { get; private set; }
-
-    /// <summary>
-    /// State the band takes when hysteresis is switched on or reset while the value is
-    /// inside the band. Outside the band the thresholds decide immediately.
-    /// </summary>
-    public bool StartState { get; private set; }
 
     /// <summary>Threshold at which the output switches on (current channel).</summary>
     public float OnThreshold => ClampThreshold(_rawOnThresholds[Channel] ?? VanillaThreshold);
@@ -138,20 +131,20 @@ namespace HysteresisMod {
       HysteresisEnabled = value;
       if (value) {
         EnsureThresholds();
-        LatchedState = StartState;
+        // Keep the current output, so switching hysteresis on never flips it mid-band.
+        LatchedState = _automator.UnfinishedState == AutomatorState.On;
         UpdateOutputState();
       } else {
         VanillaUpdateOutputState();
       }
     }
 
-    public void SetStartState(bool value) {
-      StartState = value;
-    }
-
-    /// <summary>Forces the held output back to the start state (like Memory's Reset).</summary>
-    public void ResetLatch() {
-      LatchedState = StartState;
+    /// <summary>
+    /// Forces the held output to <paramref name="state"/> (like Memory's Reset). Outside the
+    /// band the thresholds take over again on the next sample.
+    /// </summary>
+    public void ResetLatch(bool state) {
+      LatchedState = state;
       Reevaluate();
     }
 
@@ -189,7 +182,6 @@ namespace HysteresisMod {
         }
       }
       saver.Set(LatchedStateKey, LatchedState);
-      saver.Set(StartStateKey, StartState);
     }
 
     public void Load(IEntityLoader entityLoader) {
@@ -212,21 +204,17 @@ namespace HysteresisMod {
       if (loader.Has(LatchedStateKey)) {
         LatchedState = loader.Get(LatchedStateKey);
       }
-      if (loader.Has(StartStateKey)) {
-        StartState = loader.Get(StartStateKey);
-      }
     }
 
     /// <summary>Copies the settings of another sensor of the same kind (copy settings tool).</summary>
     protected void DuplicateFromBase(HysteresisSensor source) {
       HysteresisEnabled = source.HysteresisEnabled;
-      StartState = source.StartState;
       for (var channel = 0; channel < ChannelCount; channel++) {
         _rawOnThresholds[channel] = source._rawOnThresholds[channel];
         _rawOffThresholds[channel] = source._rawOffThresholds[channel];
       }
       AdjustDuplicatedThresholds(source);
-      LatchedState = StartState;
+      LatchedState = source.LatchedState;
       Reevaluate();
     }
 

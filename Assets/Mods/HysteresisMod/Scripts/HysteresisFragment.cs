@@ -36,7 +36,6 @@ namespace HysteresisMod {
     private VisualElement _bandRoot;
     private ThresholdRow _onRow;
     private ThresholdRow _offRow;
-    private Toggle _startStateToggle;
 
     protected HysteresisFragment(VisualElementLoader visualElementLoader, ILoc loc) {
       _visualElementLoader = visualElementLoader;
@@ -68,17 +67,15 @@ namespace HysteresisMod {
       _bandRoot.Add(_onRow.Root);
       _bandRoot.Add(_offRow.Root);
 
-      var startStateRoot = _visualElementLoader.LoadVisualElement(ToggleTemplate);
-      _startStateToggle = startStateRoot.Q<Toggle>(ToggleName);
-      Isolate(startStateRoot, _startStateToggle);
-      _startStateToggle.text = Loc.T("Hysteresis.StartState");
-      _startStateToggle.RegisterValueChangedCallback(evt => _sensor?.SetStartState(evt.newValue));
-      _bandRoot.Add(startStateRoot);
-
       var resetRoot = _visualElementLoader.LoadVisualElement(ResetTemplate);
-      var resetButton = resetRoot.Q<Button>("Reset");
-      resetButton.RegisterCallback<ClickEvent>(_ => _sensor?.ResetLatch());
-      resetRoot.Q<Button>("ResetAll")?.ToggleDisplayStyle(false);
+      // Memory-style pair of red buttons: force the held output ON or OFF.
+      var resetOnButton = resetRoot.Q<Button>("Reset");
+      resetOnButton.text = Loc.T("Hysteresis.ResetToOn");
+      resetOnButton.RegisterCallback<ClickEvent>(_ => _sensor?.ResetLatch(true));
+      var resetOffButton = resetRoot.Q<Button>("ResetAll");
+      resetOffButton.text = Loc.T("Hysteresis.ResetToOff");
+      resetOffButton.RegisterCallback<ClickEvent>(_ => _sensor?.ResetLatch(false));
+      resetOffButton.ToggleDisplayStyle(true);
       resetRoot.ToggleDisplayStyle(true);
       _bandRoot.Add(resetRoot);
 
@@ -117,7 +114,6 @@ namespace HysteresisMod {
       RemoveVanillaControls();
       // Vanilla mode/good/district changes set the output directly; put the band's state back.
       _sensor.Reevaluate();
-      _startStateToggle.SetValueWithoutNotify(_sensor.StartState);
 
       var on = Display(_sensor.OnThreshold);
       var off = Display(_sensor.OffThreshold);
@@ -158,7 +154,8 @@ namespace HysteresisMod {
       row.ThresholdLabel.text = label;
       var isInteger = _sensor.IsInteger;
       row.Slider.ToggleDisplayStyle(!isInteger);
-      row.Field.ToggleDisplayStyle(isInteger);
+      // Toggle the whole template copy: its frame would otherwise show as an empty box.
+      row.FieldRoot.ToggleDisplayStyle(isInteger);
       if (isInteger) {
         row.Field.SetValueWithoutNotify(Mathf.RoundToInt(threshold));
         return;
@@ -190,6 +187,8 @@ namespace HysteresisMod {
       row.Field.label = string.Empty;
       row.Field.isDelayed = true;
       row.Field.RegisterValueChangedCallback(evt => onChanged(evt.newValue));
+      row.FieldRoot = numberRoot;
+      numberRoot.ToggleDisplayStyle(false);
       row.Slider.parent.Add(numberRoot);
       return row;
     }
@@ -269,6 +268,7 @@ namespace HysteresisMod {
       public Label ThresholdLabel;
       public PreciseSlider Slider;
       public IntegerField Field;
+      public VisualElement FieldRoot;
 
     }
 
