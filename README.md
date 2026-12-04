@@ -4,23 +4,42 @@ A Timberborn mod that adds **hysteresis** (separate switch-on and switch-off thr
 
 A vanilla sensor has one threshold, so a pump wired to a Depth Sensor flickers on and off every time the water crosses that line. With hysteresis, the output switches on at one level and only switches off again at a second level. Between the two it keeps its last state, so your pumps, floodgates and valves run in calm, full cycles.
 
+![Depth Sensor with hysteresis: green switch-on and red switch-off markers on the water, panel holding the output ON](docs/images/hero-depth-sensor.jpg)
+
 ## Features
 
-Currently supported: **Depth Sensor**.
+Hysteresis is available on every automation sensor that has a threshold:
 
-- **Hysteresis toggle** on the Depth Sensor panel. When it is off, the sensor behaves exactly like vanilla.
-- **"Switch on at" and "Switch off at" sliders.** Their order sets the direction:
-  - *Switch on* above *switch off*: on when the water is high, off when it is low (for example a drain pump).
-  - *Switch on* below *switch off*: on when the water is low, off when it is high (for example a refill pump).
+| Sensor | Threshold controls |
+| --- | --- |
+| Depth Sensor | Sliders |
+| Contamination Sensor | Sliders |
+| Flow Sensor | Sliders |
+| Power Meter | Number fields (sliders in Battery % mode) |
+| Resource Counter | Number fields (sliders in Fill rate mode) |
+| Population Counter | Number fields |
+| Science Counter | Number fields |
+
+- **Hysteresis toggle** on each sensor's panel. When it is off, the sensor behaves exactly like vanilla.
+- **"Switch on at" and "Switch off at" thresholds.** Their order sets the direction:
+  - *Switch on* above *switch off*: on when the value is high, off when it is low (for example a drain pump).
+  - *Switch on* below *switch off*: on when the value is low, off when it is high (for example a refill pump).
   - Equal values behave like a normal single threshold.
-- **Live readout** of the current depth and output, with "(holding)" shown while the water is between the thresholds.
-- **Reset button** that forces the held output back to the start state, like the Memory building's Reset.
-- **Start/reset state toggle** that chooses whether the output is ON or OFF when hysteresis is enabled or reset while the water is inside the band.
-- **Band markers on the water** while the sensor is selected: green at the switch-on level, red at the switch-off level.
+- **Live readout** of the current value and output, with "(holding)" shown while the value is between the thresholds.
+- **"Reset to ON" and "Reset to OFF" buttons** that force the held output into a known state, like the vanilla Memory building.
+- **Separate bands per unit.** The Power Meter keeps one band for power and another for Battery %, and the Resource Counter one for stock and another for Fill rate, so switching modes doesn't scramble your settings.
+- **Vanilla controls stay visible**, such as the good, mode, district and "include inputs" options.
+- **Band markers on the water** for the Depth Sensor while it is selected: green at the switch-on level, red at the switch-off level.
 - Settings are **saved with your game** and **copied when you duplicate** a sensor.
 - English and German text.
 
-**Planned:** hysteresis for more of the game's automation sensors.
+### Screenshots
+
+| Depth Sensor (holding) | Contamination Sensor |
+| --- | --- |
+| ![Depth Sensor panel holding inside the band](docs/images/panel-depth-sensor-holding.png) | ![Contamination Sensor panel with hysteresis sliders](docs/images/panel-contamination-sensor.png) |
+| **Power Meter** | **Resource Counter** |
+| ![Power Meter panel with hysteresis number fields](docs/images/panel-power-meter.png) | ![Resource Counter panel with hysteresis number fields](docs/images/panel-resource-counter.png) |
 
 ## Installation
 
@@ -32,12 +51,12 @@ Requires Timberborn 1.0 or later.
 
 ## Usage
 
-1. Select a Depth Sensor and tick **Hysteresis** in its panel.
-2. Set **Switch on at** and **Switch off at**. The hint under the sliders tells you which way the band works.
-3. Optionally pick the **start/reset state** and press **Reset** to apply it.
+1. Select a sensor and tick **Hysteresis** in its panel.
+2. Set **Switch on at** and **Switch off at**. Their order decides which way the band works (see Features).
+3. If the value is already between the thresholds, press **Reset to ON** or **Reset to OFF** to choose the starting output.
 4. Wire the sensor to your buildings as usual.
 
-Example: to keep a reservoir between 1.0 m and 2.5 m with a refill pump, set *Switch on at* 1.0 m and *Switch off at* 2.5 m. The pump starts when the water drops to 1.0 m and keeps running until it reaches 2.5 m.
+Example: to keep a reservoir between 1.0 m and 2.5 m with a refill pump, set the Depth Sensor's *Switch on at* to 1.0 m and *Switch off at* to 2.5 m. The pump starts when the water drops to 1.0 m and keeps running until it reaches 2.5 m.
 
 ## Building from source
 
