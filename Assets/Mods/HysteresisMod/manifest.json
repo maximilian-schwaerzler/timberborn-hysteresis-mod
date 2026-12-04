@@ -1,9 +1,8 @@
 {
   "Name": "Hysteresis",
-  "Version": "0.1.0.0",
+  "Version": "1.0.0",
   "Id": "MaximilianSchwaerzler.HysteresisMod",
   "MinimumGameVersion": "1.0.0.0",
-  "Description": "Adds hysteresis (separate on/off thresholds) to automation sensors.",
-  "RequiredMods": [
-  ]
+  "Description": "Adds hysteresis (separate switch-on and switch-off thresholds) to every automation sensor with a threshold, so pumps and floodgates run in calm, full cycles instead of flickering.",
+  "RequiredMods": []
 }
