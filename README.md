@@ -1,5 +1,8 @@
 # Sensor Hysteresis for Timberborn
 
+[![Steam Workshop](https://img.shields.io/badge/Steam_Workshop-Subscribe-1b2838?logo=steam)](https://steamcommunity.com/sharedfiles/filedetails/?id=3850870162)
+[![mod.io](https://img.shields.io/badge/mod.io-Download-07c1d8)](https://mod.io/g/timberborn/m/sensor-hysteresis)
+
 A Timberborn mod that adds **hysteresis** (separate switch-on and switch-off thresholds) to automation sensors.
 
 A vanilla sensor has one threshold, so a pump wired to a Depth Sensor flickers on and off every time the water crosses that line. With hysteresis, the output switches on at one level and only switches off again at a second level. Between the two it keeps its last state, so your pumps, floodgates and valves run in calm, full cycles.
@@ -45,9 +48,13 @@ Hysteresis is available on every automation sensor that has a threshold:
 
 Requires Timberborn 1.0 or later.
 
-1. Download the latest release (or build the mod yourself, see below).
-2. Copy the `HysteresisMod` folder into `Documents/Timberborn/Mods`.
-3. Start Timberborn and enable **Sensor Hysteresis** in the Mod Manager.
+**Steam:** subscribe on the [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3850870162).
+
+**mod.io:** subscribe on [mod.io](https://mod.io/g/timberborn/m/sensor-hysteresis), or through the in-game mod browser.
+
+**Manually:** download the files from mod.io (or build the mod yourself, see below) and copy the `HysteresisMod` folder into `Documents/Timberborn/Mods`.
+
+Then start Timberborn and enable **Sensor Hysteresis** in the Mod Manager.
 
 ## Usage
 
