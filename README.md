@@ -1,4 +1,4 @@
-# Hysteresis for Timberborn
+# Sensor Hysteresis for Timberborn
 
 A Timberborn mod that adds **hysteresis** (separate switch-on and switch-off thresholds) to automation sensors.
 
@@ -47,7 +47,7 @@ Requires Timberborn 1.0 or later.
 
 1. Download the latest release (or build the mod yourself, see below).
 2. Copy the `HysteresisMod` folder into `Documents/Timberborn/Mods`.
-3. Start Timberborn and enable **Hysteresis** in the Mod Manager.
+3. Start Timberborn and enable **Sensor Hysteresis** in the Mod Manager.
 
 ## Usage
 
